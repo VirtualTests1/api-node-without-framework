@@ -9,6 +9,66 @@ import { AppError } from "./middlewares/errorHandler.js";
 const database = new Database();
 
 export const routes = [
+    // 根路径 - API 欢迎信息
+    {
+        method: "GET",
+        path: buildRoutePath("/"),
+        handler: (request, response) => {
+            const apiInfo = {
+                name: "User Management API",
+                version: "1.0.0",
+                description: "用户管理 RESTful API 服务",
+                endpoints: [
+                    {
+                        method: "GET",
+                        path: "/",
+                        description: "API 信息和文档"
+                    },
+                    {
+                        method: "GET",
+                        path: "/users",
+                        description: "获取用户列表（支持分页、排序、模糊搜索）",
+                        queryParams: ["page", "limit", "sort", "order", "keyword"]
+                    },
+                    {
+                        method: "GET",
+                        path: "/users/:id",
+                        description: "根据 ID 获取单个用户信息"
+                    },
+                    {
+                        method: "POST",
+                        path: "/users",
+                        description: "创建新用户",
+                        requestBody: ["name", "email", "phone", "avatar", "bio"]
+                    },
+                    {
+                        method: "PUT",
+                        path: "/users/:id",
+                        description: "更新用户信息",
+                        requestBody: ["name", "email", "phone", "avatar", "bio"]
+                    },
+                    {
+                        method: "DELETE",
+                        path: "/users/:id",
+                        description: "软删除用户（标记 isDeleted 为 true）"
+                    },
+                    {
+                        method: "POST",
+                        path: "/users/:id/restore",
+                        description: "恢复已软删除的用户"
+                    }
+                ],
+                responseFormat: {
+                    success: "boolean",
+                    data: "any",
+                    message: "string"
+                }
+            };
+
+            const successResponse = buildSuccessResponse(apiInfo, "API 服务运行正常");
+            sendResponse(response, 200, successResponse);
+        },
+    },
     // 获取用户列表（支持分页、排序、模糊搜索）
     {
         method: "GET",

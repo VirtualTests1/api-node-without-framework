@@ -1,0 +1,3 @@
+[2026-04-29T00:00:47.765Z] GET / - IP: ::1 - Status: 404 - Duration: 129ms
+[2026-04-29T00:00:48.892Z] GET /favicon.ico - IP: ::1 - Status: 404 - Duration: 1ms
+[2026-04-29T00:47:37.348Z] GET / - IP: ::1 - Status: 404 - Duration: 7ms
